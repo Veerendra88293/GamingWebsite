@@ -1,0 +1,339 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+/* BASE */
+body {
+  background: #0e0e0e;
+  color: #ffffff;
+}
+
+/* HEADER */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  background: #000;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* MENU BUTTON */
+.menu-btn {
+  background: linear-gradient(45deg, #ff0055, #ff9900);
+  border: none;
+  color: #fff;
+  padding: 10px 14px;
+  font-size: 18px;
+  border-radius: 6px;
+  box-shadow: 0 0 6px rgba(255, 120, 0, 0.5);
+}
+
+/* MOBILE MENU */
+.nav {
+  display: none;
+  flex-direction: column;
+  background: #111;
+}
+
+.nav a {
+  padding: 15px;
+  color: #fff;
+  text-decoration: none;
+  border-bottom: 1px solid #222;
+}
+
+.nav.open {
+  display: flex;
+}
+
+/* BANNER */
+.banner {
+  text-align: center;
+  padding: 60px 20px;
+  background: linear-gradient(135deg, #1a1a1a, #000);
+}
+
+.banner h2 {
+  color: #8ffcff;
+  font-size: 26px;
+  text-shadow:
+    0 0 6px rgba(0, 198, 255, 0.6),
+    0 0 12px rgba(0, 114, 255, 0.4);
+}
+
+.banner p {
+  margin-top: 10px;
+  color: #cccccc;
+}
+
+/* PRIMARY BUTTON */
+.primary-btn {
+  margin-top: 20px;
+  padding: 12px 26px;
+  background: linear-gradient(45deg, #00c6ff, #0072ff);
+  border: none;
+  color: #fff;
+  border-radius: 25px;
+  box-shadow: 0 0 6px rgba(0, 198, 255, 0.5);
+  cursor: pointer;
+}
+
+.primary-btn:hover {
+  box-shadow: 0 0 12px rgba(0, 198, 255, 0.8);
+}
+
+/* SECTIONS */
+.section {
+  padding: 40px 20px;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 22px;
+}
+
+/* GAME CARDS */
+.cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.card {
+  background: #111;
+  border-radius: 10px;
+  overflow: hidden;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card img {
+  width: 100%;
+  display: block;
+}
+
+.card h3 {
+  padding: 15px;
+  font-weight: 500;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 12px rgba(0, 198, 255, 0.4);
+}
+
+/* LOGOS */
+.logos {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logos img {
+  opacity: 0.8;
+}
+
+/* SOCIAL CARDS */
+.social-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 15px;
+}
+
+.social-card {
+  padding: 15px;
+  text-align: center;
+  border-radius: 10px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+/* SOCIAL COLORS */
+.insta { background: linear-gradient(45deg, #f09433, #bc1888); }
+.yt { background: linear-gradient(45deg, #ff0000, #cc0000); }
+.wa { background: linear-gradient(45deg, #25d366, #128c7e); }
+.x { background: linear-gradient(45deg, #1da1f2, #0d8ddb); }
+
+/* FIXED SOCIAL ICONS */
+.fixed-social {
+  position: fixed;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 999;
+}
+
+.fixed-social a {
+  padding: 10px;
+  border-radius: 50%;
+  color: #fff;
+  text-decoration: none;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.4);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.fixed-social .insta { box-shadow: 0 0 8px rgba(255, 45, 215, 0.6); }
+.fixed-social .yt    { box-shadow: 0 0 8px rgba(255, 30, 30, 0.6); }
+.fixed-social .wa    { box-shadow: 0 0 8px rgba(37, 211, 102, 0.6); }
+.fixed-social .x     { box-shadow: 0 0 8px rgba(29, 161, 242, 0.6); }
+
+.fixed-social a:hover {
+  transform: scale(1.1);
+}
+
+/* FOOTER */
+.footer {
+  text-align: center;
+  padding: 20px;
+  background: #000;
+  font-size: 14px;
+  color: #bbbbbb;
+}
+
+/* DESKTOP */
+@media (min-width: 768px) {
+  .cards {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .social-cards {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+/* VIDEO BANNER */
+.banner {
+  position: relative;
+  height: 70vh;
+  overflow: hidden;
+  background: #000;
+}
+
+/* Video */
+.hero-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Overlay */
+.banner-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+/* Tags */
+.tags {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 15px;
+}
+
+.tags span {
+  padding: 6px 14px;
+  font-size: 12px;
+  border-radius: 20px;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(6px);
+  color: #fff;
+}
+
+/* Neon heading stays from earlier CSS */
+.banner {
+  position: relative;
+  width: 100%;
+  height: 70vh;
+  min-height: 420px;
+  overflow: hidden;
+  background: #000;
+}
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;   /* 🔥 THIS fixes thumbnail */
+  object-position: center;
+}
+/* LOGO MARQUEE */
+.logos-marquee {
+  overflow: hidden;
+  background: #000;
+}
+
+.marquee-track {
+  display: flex;
+  gap: 40px;
+  width: max-content;
+  animation: marquee 18s linear infinite;
+}
+
+.marquee-track img {
+  height: 50px;
+  opacity: 0.85;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.fixed-social {
+  position: fixed;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  z-index: 999;
+}
+
+/* Link wrapper */
+.fixed-social a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ICON SIZE – THIS IS THE KEY */
+.fixed-social img {
+  width: 42px;      /* ⬅ increase here */
+  height: 42px;     /* ⬅ increase here */
+  object-fit: contain;
+  transition: transform 0.2s ease;
+}
+
+/* Optional hover (clean) */
+.fixed-social img:hover {
+  transform: scale(1.15);
+}
+
