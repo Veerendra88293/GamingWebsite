@@ -393,8 +393,8 @@ body {
 }
 
 .fixed-offer img {
-  width: 110px;      /* ✅ reduce width */
-  height: 110px;     /* ✅ reduce height */
+  width: 200px;      /* ✅ reduce width */
+  height: 200px;     /* ✅ reduce height */
   object-fit: contain;
   border-radius: 12px;
   box-shadow: 0 0 12px rgba(0, 198, 255, 0.35);
