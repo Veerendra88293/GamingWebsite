@@ -1,4 +1,5 @@
-const playBtn = document.getElementById("playBtn");
+// index.js
+
 const heroVideo = document.getElementById("heroVideo");
 
 const slides = Array.from(document.querySelectorAll(".hero-slide"));
@@ -46,17 +47,11 @@ function showSlide(i, manual = false) {
 
   if (type === "image") {
     stopVideo();
-    if (playBtn) {
-      playBtn.style.display = "inline-block";
-      playBtn.textContent = "▶ Play Video";
-    }
     const duration = Number(current.dataset.duration || 3500);
     timer = setTimeout(() => nextSlide(false), duration);
   }
 
   if (type === "video") {
-    if (playBtn) playBtn.style.display = "none";
-
     if (heroVideo) {
       heroVideo.currentTime = 0;
       heroVideo.play().catch(() => {});
@@ -87,14 +82,19 @@ function prevSlide() {
 nextBtn.addEventListener("click", () => nextSlide(true));
 prevBtn.addEventListener("click", prevSlide);
 
-/* Play button: jump to video slide and play */
-playBtn?.addEventListener("click", () => {
-  const videoIndex = slides.findIndex((s) => s.dataset.type === "video");
-  if (videoIndex !== -1) {
-    index = videoIndex;
-    showSlide(index, true);
-  }
-});
-
-/* Start carousel */
+/* Start hero carousel */
 if (slides.length > 0) showSlide(index, false);
+
+// ------------------------------
+// Left fixed offer carousel (no buttons)
+// ------------------------------
+const offerSlides = Array.from(document.querySelectorAll("#offerCarousel .offer-slide"));
+let offerIndex = 0;
+
+if (offerSlides.length > 0) {
+  setInterval(() => {
+    offerSlides[offerIndex].classList.remove("active");
+    offerIndex = (offerIndex + 1) % offerSlides.length;
+    offerSlides[offerIndex].classList.add("active");
+  }, 2500); // change speed here
+}

@@ -1,3 +1,4 @@
+<!-- index.html -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,130 +9,130 @@
 </head>
 <body>
 
-<!-- Header -->
-<header class="header">
-  <h1 class="logo">ColdPlay Games N Cafe</h1>
-  <!-- <button class="menu-btn" id="menuBtn">☰</button> -->
-</header>
+  <!-- Header -->
+  <header class="header">
+    <h1 class="logo">ColdPlay Games N Cafe</h1>
+  </header>
 
-<!-- Mobile Menu -->
-<nav class="nav" id="navMenu">
-  <a href="#home">Home</a>
-</nav>
+  <!-- Fixed Social Icons (Right) -->
+  <div class="fixed-social">
+    <a href="https://www.instagram.com/cold.play.gaming?igsh=YTB0Ym5mOGdxdGh2" aria-label="Instagram">
+      <img src="assest/vecteezy_instagram-logo-png-instagram-icon-transparent_18930415.png" alt="Instagram">
+    </a>
+    <a href="https://www.youtube.com/@coldplaygaming-d1h" aria-label="YouTube">
+      <img src="assest/vecteezy_youtube-logo-png-youtube-icon-transparent_18930572.png" alt="YouTube">
+    </a>
+    <a href="https://chat.whatsapp.com/EfbRRfmBZOk6ma0F2QPJT8" aria-label="WhatsApp">
+      <img src="assest/whatsapp.png" alt="WhatsApp">
+    </a>
+  </div>
 
-<!-- Fixed Social Icons -->
-<!-- Fixed Social Icons -->
-<div class="fixed-social">
-  <a href="https://www.instagram.com/cold.play.gaming?igsh=YTB0Ym5mOGdxdGh2"><img src="assest/vecteezy_instagram-logo-png-instagram-icon-transparent_18930415.png" alt="Instagram"></a>
-  <a href="https://www.youtube.com/@coldplaygaming-d1h"><img src="assest/vecteezy_youtube-logo-png-youtube-icon-transparent_18930572.png" alt="YouTube"></a>
-  <a href="https://chat.whatsapp.com/EfbRRfmBZOk6ma0F2QPJT8"><img src="assest/whatsapp.png" alt="WhatsApp"></a>
- 
-</div>
-
-
-
-<!-- Home / Banner -->
-<section id="home" class="banner">
-  <div class="hero-carousel" id="heroCarousel">
-
-    <!-- Slide 1 (Image) -->
-    <div class="hero-slide active" data-type="image" data-duration="3500"
-         style="background-image:url('assest/ps5catagory.jpg');"></div>
-
-    <!-- Slide 2 (Image) -->
-    <div class="hero-slide" data-type="image" data-duration="3500"
-         style="background-image:url('assest/newofferpage2hour.png');"></div>
-
-    <!-- Slide 3 (Video) -->
-    <div class="hero-slide" data-type="video">
-      <video id="heroVideo" class="hero-video" muted playsinline>
-        <source src="assest/bannerVideo.mp4" type="video/mp4">
-      </video>
+  <!-- Fixed Offer Badge (Left) - NOW CAROUSEL (NO BUTTONS) -->
+  <a href="#menu" class="fixed-offer" aria-label="Offers">
+    <div class="offer-carousel" id="offerCarousel">
+      <img class="offer-slide active" src="assest/offerbu2.png" alt="Offer 1">
+      <img class="offer-slide" src="/assest/offerposter.jpeg" alt="Offer 2">
+      <!-- Add more images like this:
+      <img class="offer-slide" src="assest/offerbu4.png" alt="Offer 3">
+      -->
     </div>
+  </a>
 
-    <!-- Overlay content -->
-    <div class="banner-overlay">
-      <div class="tags">
-        <span>PS5</span><span>VR</span><span>SIM RACING</span><span>ESPORTS</span>
+  <!-- Home / Banner -->
+  <section id="home" class="banner">
+    <div class="hero-carousel" id="heroCarousel">
+
+      <!-- Slide 1 -->
+      <div class="hero-slide active" data-type="image" data-duration="3500"
+           style="background-image:url('assest/ps5catagory.jpg');"></div>
+
+      <!-- Slide 2 (Image fits correctly) -->
+      <div class="hero-slide" data-type="image" data-duration="3500">
+        <img src="assest/offerposter.jpeg" alt="Offer Poster" class="center-poster" />
       </div>
-      <h2>Ultimate Gaming Experience</h2>
-      <p>Play • Relax • Compete</p>
+
+      <!-- Slide 3 (Video) -->
+      <div class="hero-slide" data-type="video">
+        <video id="heroVideo" class="hero-video" muted playsinline>
+          <source src="assest/bannerVideo.mp4" type="video/mp4">
+        </video>
+      </div>
+
+      <!-- Overlay content (moved slightly down) -->
+      <div class="banner-overlay">
+        <div class="tags">
+          <span>PS5</span><span>VR</span><span>SIM RACING</span>
+        </div>
+        <h4>Ultimate Gaming Experience</h4>
+        <p>Play • Relax • Compete</p>
+      </div>
+
+      <!-- Controls -->
+      <button class="carousel-btn prev" id="prevBtn" aria-label="Previous slide">❮</button>
+      <button class="carousel-btn next" id="nextBtn" aria-label="Next slide">❯</button>
+
+      <!-- Dots -->
+      <div class="carousel-dots" id="carouselDots"></div>
+
     </div>
+  </section>
 
-    <!-- Controls -->
-    <button class="carousel-btn prev" id="prevBtn" aria-label="Previous slide">❮</button>
-    <button class="carousel-btn next" id="nextBtn" aria-label="Next slide">❯</button>
+  <!-- Gaming Menu -->
+  <section class="section" id="menu">
+    <h2 class="section-title">Gaming Menu</h2>
 
-    <!-- Dots -->
-    <div class="carousel-dots" id="carouselDots"></div>
-
-  </div>
-</section>
-<!-- Fixed Offer Badge (Left Side) -->
-<a href="#menu" class="fixed-offer" aria-label="Offers">
-  <img src="assest/offerbu2.png" alt="Offer">
-</a>
-
-<!-- Gaming Menu -->
-<section class="section">
-  <h2 class="section-title">Gaming Menu</h2>
-
-  <div class="cards">
-    <div class="card">
-      <img src="assest/ps5catagory.jpg" alt="PS5">
-      <h3>PS5</h3>
+    <div class="cards">
+      <div class="card">
+        <img src="assest/ps5catagory.jpg" alt="PS5">
+        <h3>PS5</h3>
+      </div>
+      <div class="card">
+        <img src="assest/PS-VR.jpg" alt="PS VR">
+        <h3>PS & Meta VR</h3>
+      </div>
+      <div class="card">
+        <img src="assest/pcgames.webp" alt="PC Games">
+        <h3>PC Games</h3>
+      </div>
+      <div class="card">
+        <img src="assest/simracing.jpg" alt="Sim Racing">
+        <h3>Sim Racing</h3>
+      </div>
     </div>
-    <div class="card">
-      <img src="assest/PS-VR.jpg" alt="PS VR">
-      <h3>PS & Meta VR</h3>
+  </section>
+
+  <!-- Gaming Logos -->
+  <section class="logos-marquee">
+    <div class="marquee">
+      <div class="marquee-track">
+        <img src="assest/1image.png" alt="Logo 1">
+        <img src="assest/2imag.png" alt="Logo 2">
+        <!-- duplicate for smooth loop -->
+        <img src="assest/1image.png" alt="Logo 1">
+        <img src="assest/2imag.png" alt="Logo 2">
+      </div>
     </div>
-    <div class="card">
-      <img src="assest/pcgames.webp" class="metavr" alt="Meta VR">
-      <h3>PC Games</h3>
+  </section>
+
+  <!-- Social Cards -->
+  <section class="section" id="socials">
+    <h2 class="section-title">Our Socials</h2>
+
+    <div class="social-cards">
+      <a href="https://www.instagram.com/cold.play.gaming?igsh=YTB0Ym5mOGdxdGh2" class="social-card insta">Instagram</a>
+      <a href="https://www.youtube.com/@coldplaygaming-d1h" class="social-card yt">YouTube</a>
+      <a href="https://chat.whatsapp.com/EfbRRfmBZOk6ma0F2QPJT8" class="social-card wa">WhatsApp</a>
     </div>
-    <div class="card">
-      <img src="assest/simracing.jpg" alt="Sim Racing">
-      <h3>Sim Racing</h3>
-    </div>
-  </div>
-</section>
+  </section>
 
-<!-- Gaming Logos -->
-<section class="logos-marquee">
-  <div class="marquee">
-    <div class="marquee-track">
-      <img src="assest/1image.png" alt="Logo 1">
-      <img src="assest/2imag.png" alt="Logo 2">
+  <!-- Footer -->
+  <footer class="footer">
+    <p>📍 4th Cross, MCC 'B' Block, BIET Road, Davanagere, 577004</p>
+    <p>📞 7258306976</p>
+    <p>© 2026 Cold Play Gaming n Cafe</p>
+    <p>Officially Licensed</p>
+  </footer>
 
-      <!-- duplicate for smooth loop -->
-      <img src="assest/1image.png" alt="Logo 1">
-      <img src="assest/2imag.png" alt="Logo 2">
-    </div>
-  </div>
-</section>
-
-
-
-<!-- Social Cards -->
-<section class="section">
-  <h2 class="section-title">Our Socials</h2>
-
-  <div class="social-cards">
-    <a href="https://www.instagram.com/cold.play.gaming?igsh=YTB0Ym5mOGdxdGh2" class="social-card insta">Instagram</a>
-    <a href="https://www.youtube.com/@coldplaygaming-d1h" class="social-card yt">YouTube</a>
-    <a href="https://chat.whatsapp.com/EfbRRfmBZOk6ma0F2QPJT8" class="social-card wa">WhatsApp</a>
-  </div>
-</section>
-
-<!-- Footer -->
-<footer class="footer">
-  <p>📍 4th Cross, MCC 'B' Block, BIET Road, Davanagere, 577004</p>
-  <p>🕻 7258306976</p>
-  <p>© 2026 Cold Play Gaming n Cafe</p>
-  <p>Officially Licensed</p>
-</footer>
-
-
-<script src="index.js"></script>
+  <script src="index.js"></script>
 </body>
 </html>
