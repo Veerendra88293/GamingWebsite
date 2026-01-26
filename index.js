@@ -1,24 +1,100 @@
-const menuBtn = document.getElementById("menuBtn");
-const navMenu = document.getElementById("navMenu");
 const playBtn = document.getElementById("playBtn");
 const heroVideo = document.getElementById("heroVideo");
 
-/* Menu toggle */
-menuBtn.addEventListener("click", () => {
-  navMenu.classList.toggle("open");
+const slides = Array.from(document.querySelectorAll(".hero-slide"));
+const prevBtn = document.getElementById("prevBtn");
+const nextBtn = document.getElementById("nextBtn");
+const dotsWrap = document.getElementById("carouselDots");
+
+let index = 0;
+let timer;
+
+/* Create dots */
+const dots = slides.map((_, i) => {
+  const d = document.createElement("button");
+  d.className = "carousel-dot" + (i === 0 ? " active" : "");
+  d.setAttribute("aria-label", `Go to slide ${i + 1}`);
+  d.addEventListener("click", () => {
+    index = i;
+    showSlide(index, true);
+  });
+  dotsWrap.appendChild(d);
+  return d;
 });
 
-/* Play video */
-playBtn.addEventListener("click", () => {
-  heroVideo.currentTime = 0;
-  heroVideo.play();
-  playBtn.style.display = "none";
-});
-
-/* When video ends */
-heroVideo.addEventListener("ended", () => {
+function stopVideo() {
+  if (!heroVideo) return;
   heroVideo.pause();
-  heroVideo.currentTime = 0; // shows thumbnail again
-  playBtn.textContent = "▶ Play Again";
-  playBtn.style.display = "inline-block";
+  heroVideo.currentTime = 0;
+  heroVideo.onended = null;
+}
+
+function setActiveDot(i) {
+  dots.forEach((d) => d.classList.remove("active"));
+  dots[i]?.classList.add("active");
+}
+
+function showSlide(i, manual = false) {
+  slides.forEach((s) => s.classList.remove("active"));
+  const current = slides[i];
+  current.classList.add("active");
+  setActiveDot(i);
+
+  clearTimeout(timer);
+
+  const type = current.dataset.type;
+
+  if (type === "image") {
+    stopVideo();
+    if (playBtn) {
+      playBtn.style.display = "inline-block";
+      playBtn.textContent = "▶ Play Video";
+    }
+    const duration = Number(current.dataset.duration || 3500);
+    timer = setTimeout(() => nextSlide(false), duration);
+  }
+
+  if (type === "video") {
+    if (playBtn) playBtn.style.display = "none";
+
+    if (heroVideo) {
+      heroVideo.currentTime = 0;
+      heroVideo.play().catch(() => {});
+      heroVideo.onended = () => nextSlide(false);
+    } else {
+      timer = setTimeout(() => nextSlide(false), 6000);
+    }
+  }
+
+  // If user clicked next/prev/dot, keep auto moving after action
+  if (manual && type === "image") {
+    const duration = Number(current.dataset.duration || 3500);
+    timer = setTimeout(() => nextSlide(false), duration);
+  }
+}
+
+function nextSlide(manual = true) {
+  index = (index + 1) % slides.length;
+  showSlide(index, manual);
+}
+
+function prevSlide() {
+  index = (index - 1 + slides.length) % slides.length;
+  showSlide(index, true);
+}
+
+/* Buttons */
+nextBtn.addEventListener("click", () => nextSlide(true));
+prevBtn.addEventListener("click", prevSlide);
+
+/* Play button: jump to video slide and play */
+playBtn?.addEventListener("click", () => {
+  const videoIndex = slides.findIndex((s) => s.dataset.type === "video");
+  if (videoIndex !== -1) {
+    index = videoIndex;
+    showSlide(index, true);
+  }
 });
+
+/* Start carousel */
+if (slides.length > 0) showSlide(index, false);

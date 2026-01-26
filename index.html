@@ -24,7 +24,7 @@
 <div class="fixed-social">
   <a href="#"><img src="assest/vecteezy_instagram-logo-png-instagram-icon-transparent_18930415.png" alt="Instagram"></a>
   <a href="#"><img src="assest/vecteezy_youtube-logo-png-youtube-icon-transparent_18930572.png" alt="YouTube"></a>
-  <a href="#"><img src="assest/whatsapp.png" alt="WhatsApp"></a>
+  <a href="https://chat.whatsapp.com/EfbRRfmBZOk6ma0F2QPJT8"><img src="assest/whatsapp.png" alt="WhatsApp"></a>
   <a href="#"><img src="assest/twitter.png" alt="X"></a>
 </div>
 
@@ -32,37 +32,45 @@
 
 <!-- Home / Banner -->
 <section id="home" class="banner">
+  <div class="hero-carousel" id="heroCarousel">
 
-  <!-- Video with Thumbnail -->
-  <video
-    id="heroVideo"
-    class="hero-video"
-    muted
-    playsinline
-    poster="assest/imgbanner.avif"
-  >
-    <source src="assest/bannerVideo.mp4" type="video/mp4">
-    Your browser does not support video.
-  </video>
+    <!-- Slide 1 (Image) -->
+    <div class="hero-slide active" data-type="image" data-duration="3500"
+         style="background-image:url('assest/ps5catagory.jpg');"></div>
 
-  <!-- Overlay -->
-  <div class="banner-overlay">
+    <!-- Slide 2 (Image) -->
+    <div class="hero-slide" data-type="image" data-duration="3500"
+         style="background-image:url('assest/newofferpage2hour.png');"></div>
 
-    <div class="tags">
-      <span>PS5</span>
-      <span>VR</span>
-      <span>SIM RACING</span>
-      <span>ESPORTS</span>
+    <!-- Slide 3 (Video) -->
+    <div class="hero-slide" data-type="video">
+      <video id="heroVideo" class="hero-video" muted playsinline>
+        <source src="assest/bannerVideo.mp4" type="video/mp4">
+      </video>
     </div>
 
-    <h2>Ultimate Gaming Experience</h2>
-    <p>Play • Relax • Compete</p>
+    <!-- Overlay content -->
+    <div class="banner-overlay">
+      <div class="tags">
+        <span>PS5</span><span>VR</span><span>SIM RACING</span><span>ESPORTS</span>
+      </div>
+      <h2>Ultimate Gaming Experience</h2>
+      <p>Play • Relax • Compete</p>
+    </div>
 
-    <button class="primary-btn" id="playBtn">▶ Play Video</button>
+    <!-- Controls -->
+    <button class="carousel-btn prev" id="prevBtn" aria-label="Previous slide">❮</button>
+    <button class="carousel-btn next" id="nextBtn" aria-label="Next slide">❯</button>
+
+    <!-- Dots -->
+    <div class="carousel-dots" id="carouselDots"></div>
 
   </div>
-
 </section>
+<!-- Fixed Offer Badge (Left Side) -->
+<a href="#menu" class="fixed-offer" aria-label="Offers">
+  <img src="assest/offerbu2.png" alt="Offer">
+</a>
 
 <!-- Gaming Menu -->
 <section class="section">
@@ -112,7 +120,7 @@
     <a href="#" class="social-card insta">Instagram</a>
     <a href="#" class="social-card yt">YouTube</a>
     <a href="#" class="social-card x">X (Twitter)</a>
-    <a href="#" class="social-card wa">WhatsApp</a>
+    <a href="https://chat.whatsapp.com/EfbRRfmBZOk6ma0F2QPJT8" class="social-card wa">WhatsApp</a>
   </div>
 </section>
 
